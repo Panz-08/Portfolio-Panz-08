@@ -80,6 +80,16 @@ body.has-art-tentang[data-screen="tentang"] #bg-vignette{
   background:linear-gradient(260deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.3) 42%,transparent 64%),
              radial-gradient(ellipse at 68% 40%,transparent 25%,rgba(0,0,0,.6) 100%);
 }
+/* HP tegak: scrim merata supaya teks terbaca di atas gambar portrait */
+@media (orientation:portrait){
+  body.has-art-home[data-screen="home"] #bg-vignette,
+  body.has-art-keahlian[data-screen="keahlian"] #bg-vignette,
+  body.has-art-tentang[data-screen="tentang"] #bg-vignette,
+  body.has-art-kontak[data-screen="kontak"] #bg-vignette{
+    background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.5) 55%,rgba(0,0,0,.7) 100%);
+  }
+  .menu-art{object-position:center top;}
+}
 body.has-art-home #menu .ch:not(.box):not(.boxw),
 body.has-art-home #big-name .ch:not(.box):not(.boxw){text-shadow:2px 2px 0 rgba(0,0,0,.6);}
 

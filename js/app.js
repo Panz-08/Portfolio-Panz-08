@@ -377,19 +377,32 @@
   // Latar per halaman (di muat saat dibutuhin doang)
   const artWrap = $("#art-wrap");
   const artDone = {};
-  function loadArt(name) {
+  const portraitMQ = matchMedia("(orientation: portrait)");
+  const isPhoneView = () => portraitMQ.matches;
+  function setArtSrc(img, name) {
+    const hp = D.latarHP && D.latarHP[name];
     const base = D.latar && D.latar[name];
+    img.removeAttribute("srcset"); img.removeAttribute("sizes");
+    if (isPhoneView() && hp) { img.src = hp; return; }          // HP tegak -> gambar portrait
+    if (!base) { if (hp) img.src = hp; return; }
+    if (/\.(jpe?g|png|webp|avif|gif)$/i.test(base)) img.src = base;
+    else if (lite) img.src = base + "-sm.webp";
+    else { img.sizes = "100vw"; img.srcset = `${base}-sm.webp 720w, ${base}.webp 1200w`; img.src = base + ".webp"; }
+  }
+  function loadArt(name) {
+    const base = (D.latar && D.latar[name]) || (D.latarHP && D.latarHP[name]);
     if (!base || artDone[name]) return;
     artDone[name] = true;
     const img = new Image();
     img.className = "menu-art"; img.alt = ""; img.decoding = "async"; img.dataset.for = name;
     img.onload = () => document.body.classList.add("has-art-" + name);
     img.onerror = () => img.remove();
-    if (/\.(jpe?g|png|webp|avif|gif)$/i.test(base)) img.src = base;
-    else if (lite) img.src = base + "-sm.webp";
-    else { img.sizes = "100vw"; img.srcset = `${base}-sm.webp 720w, ${base}.webp 1200w`; img.src = base + ".webp"; }
+    setArtSrc(img, name);
     artWrap.appendChild(img);
   }
+  // ganti otomatis saat HP diputar / jendela berubah bentuk
+  const onShape = () => $$(".menu-art").forEach(i => setArtSrc(i, i.dataset.for));
+  portraitMQ.addEventListener ? portraitMQ.addEventListener("change", onShape) : portraitMQ.addListener(onShape);
   loadArt("home");
   if (!lite) {
     const later = () => ids.forEach(loadArt);

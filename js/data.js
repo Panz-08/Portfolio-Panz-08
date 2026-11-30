@@ -31,6 +31,14 @@ window.DATA = {
     kontak:     "assets/menus/contact",
   },
 
+  //Latar khusus tampilan HP (layar tegak/portrait). Isi null untuk pakai latar lanskap di atas.
+  latarHP: {
+    home:       "assets/menus/mobile/home.webp",
+    keahlian:   "assets/menus/mobile/skills.webp",
+    tentang:    "assets/menus/mobile/about.webp",
+    kontak:     "assets/menus/mobile/contact.webp",
+  },
+
   //Halaman Profile
   profil: {
     nama1: "Alpanza",
